@@ -1,17 +1,17 @@
-// swift-tools-version: 5.9
+// swift-tools-version: 6.0
 import PackageDescription
 
 let package = Package(
     name: "CheLogicProMCP",
-    platforms: [.macOS(.v13)],
+    platforms: [.macOS(.v15)],
     dependencies: [
-        .package(url: "https://github.com/modelcontextprotocol/swift-sdk.git", from: "0.10.0")
+        .package(url: "https://github.com/PsychQuant/che-mcp-kit-swift.git", .upToNextMinor(from: "0.3.0"))
     ],
     targets: [
         .executableTarget(
             name: "CheLogicProMCP",
             dependencies: [
-                .product(name: "MCP", package: "swift-sdk")
+                .product(name: "CheMCPKit", package: "che-mcp-kit-swift")
             ],
             path: "Sources/CheLogicProMCP"
         )

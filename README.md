@@ -206,6 +206,6 @@ The MCP server requires the following permissions in **System Settings > Privacy
 
 ## Requirements
 
-- macOS 13+
+- macOS 15+
 - Logic Pro
-- Swift 5.9+ (for building)
+- Swift 6.2.3+ (for building)

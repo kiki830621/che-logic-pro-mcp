@@ -1,11 +1,10 @@
 import Foundation
-import MCP
+import CheMCPKit
 
 /// Main MCP Server for Logic Pro control
 /// Provides tools for controlling Logic Pro via AppleScript, MIDI, and Scripter templates
-class CheLogicProMCPServer {
+final class CheLogicProMCPServer: Sendable {
     private let server: Server
-    private let transport: StdioTransport
     private let controller: LogicProController
     private let midiManager: MIDIManager
     private let scripterManager: ScripterTemplateManager
@@ -14,9 +13,9 @@ class CheLogicProMCPServer {
     init() async throws {
         server = Server(
             name: "che-logic-pro-mcp",
-            version: "1.0.0"
+            version: "1.0.0",
+            capabilities: .init(tools: .init())
         )
-        transport = StdioTransport()
         controller = LogicProController()
         midiManager = MIDIManager.shared
         scripterManager = ScripterTemplateManager.shared
@@ -563,12 +562,12 @@ class CheLogicProMCPServer {
 
     private func registerHandlers() async {
         // Register ListTools handler
-        await server.withMethodHandler(ListTools.self) { [tools] _ in
+        await server.setHandler(for: ListTools.self) { [tools] _, _ in
             ListTools.Result(tools: tools)
         }
 
         // Register CallTool handler
-        await server.withMethodHandler(CallTool.self) { [weak self] params in
+        await server.setHandler(for: CallTool.self) { [weak self] params, _ in
             guard let self = self else {
                 return CallTool.Result(content: [.text("Server unavailable")], isError: true)
             }
@@ -861,9 +860,9 @@ class CheLogicProMCPServer {
 
     // MARK: - Run Server
 
-    func run() async throws {
-        try await server.start(transport: transport)
-        await server.waitUntilCompleted()
+    /// Serves standard input and output until the input ends, and then ends the process.
+    func run() async -> Never {
+        await StdioServer.run(server)
     }
 }
 

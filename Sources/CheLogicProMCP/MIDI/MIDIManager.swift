@@ -261,7 +261,7 @@ actor MIDIManager {
     // MARK: - List Ports
 
     /// List all available MIDI ports
-    func listPorts() -> [[String: Any]] {
+    func listPorts() -> sending [[String: Any]] {
         var ports: [[String: Any]] = []
 
         // List sources (inputs)
